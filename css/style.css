@@ -349,6 +349,11 @@ footer.site .f-bottom{margin-top:40px; padding-top:22px; border-top:1px solid va
     background:var(--bg); border-bottom:1px solid var(--line);
     flex-direction:column; align-items:flex-start; gap:0; padding:8px 32px 18px;
   }
+  @media (max-width:920px){
+  .brand-mark span{
+    display:none;
+  }
+}
   nav.primary.open{display:flex;}
   nav.primary a{padding:12px 0; width:100%; border-radius:0; border-top:1px solid var(--line);}
   nav.primary a:first-child{border-top:none;}
