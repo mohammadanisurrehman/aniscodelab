@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function () {
     counters.forEach(function (el) { el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || ''); });
   }
 
-  /* ---- Contact form -> WhatsApp ---- */
+  /* ---- Contact form -> Email ---- */
   var contactForm = document.getElementById('contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
@@ -152,17 +152,17 @@ document.addEventListener('DOMContentLoaded', function () {
       var stage = contactForm.querySelector('#budget').value;
       var message = contactForm.querySelector('#message').value.trim();
 
-      var text = 'Hi AnuCodeLab, I would like to start a project.\n\n' +
-        'Name: ' + name + '\n' +
+      var subject = 'New project inquiry from ' + name;
+      var body = 'Name: ' + name + '\n' +
         'Email: ' + email + '\n' +
         'Project type: ' + type + '\n' +
-        'Project stage: ' + stage + '\n' +
-        'Details: ' + message;
+        'Project stage: ' + stage + '\n\n' +
+        'Details:\n' + message;
 
       var note = document.getElementById('form-note');
       if (note) note.style.display = 'block';
 
-      window.open('https://wa.me/923182821473?text=' + encodeURIComponent(text), '_blank');
+      window.location.href = 'mailto:anucodelab@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   }
 });

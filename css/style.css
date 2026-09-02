@@ -44,15 +44,15 @@ button{font-family:inherit;}
 /* ================= HEADER ================= */
 header.site{
   position:sticky; top:0; z-index:100;
-  background:#010614;
+  background:rgba(6,8,16,0.72);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
 }
-header.site .wrap{display:flex; align-items:center; justify-content:space-between; height:100px;}
-.brand-mark{display:flex; align-items:center; gap:10px;}
-.brand-mark img{height:100px; width:auto; border-radius:6px;}
-.brand-mark span{font-family:'Unbounded'; font-size:17px; font-weight:600; color:var(--text);}
-.brand-mark span b{background:linear-gradient(90deg, var(--indigo-soft), var(--mint)); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:700;}
+header.site .wrap{display:flex; align-items:center; justify-content:space-between; height:78px; flex-wrap:nowrap; gap:10px;}
+.brand-mark{display:flex; align-items:center; gap:11px; flex-shrink:0; min-width:0;}
+.brand-mark img{height:75px; width:auto; border-radius:8px; flex-shrink:0;}
+.brand-mark span{font-family:'Unbounded'; font-size:18px; font-weight:600; color:var(--text); white-space:nowrap;}
+.brand-mark span .blue{color:#3B8EFF; font-weight:700;}
 
 nav.primary{display:flex; align-items:center; gap:8px;}
 nav.primary a{
@@ -297,6 +297,13 @@ section.tight{padding:56px 0;}
   width:100%; background:var(--glass); border:1px solid var(--line); border-radius:var(--radius-sm);
   padding:13px 15px; color:var(--text); font-family:'Inter'; font-size:14.5px;
 }
+.field select{
+  background-color:#10141F; color:#F4F6FF;
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238B93AC' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;
+}
+.field select option{background-color:#10141F; color:#F4F6FF;}
 .field textarea{resize:vertical; min-height:120px;}
 .field input:focus, .field textarea:focus, .field select:focus{outline:2px solid var(--indigo-soft); outline-offset:1px;}
 .contact-side .c-item{padding:22px 0; border-top:1px solid var(--line);}
@@ -305,11 +312,12 @@ section.tight{padding:56px 0;}
 .contact-side .c-item a, .contact-side .c-item p{font-size:16px; color:var(--text);}
 
 /* ================= FOOTER ================= */
-footer.site{border-top:1px solid var(--line); padding:54px 0 40px; background-color: #010614;}
+footer.site{border-top:1px solid var(--line); padding:54px 0 40px;}
 footer.site .wrap{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px;}
-footer.site .f-brand{display:flex; align-items:center; gap:10px;}
-footer.site .f-brand img{height:100px; width:auto; border-radius:10px;}
-footer.site .f-brand span{font-family:'Unbounded'; font-size:17px; font-weight:600;}
+footer.site .f-brand{display:flex; align-items:center; gap:11px;}
+footer.site .f-brand img{height:80px; width:auto; border-radius:7px;}
+footer.site .f-brand span{font-family:'Unbounded'; font-size:18px; font-weight:600;}
+footer.site .f-brand span .blue{color:#3B8EFF; font-weight:700;}
 footer.site .f-links{display:flex; gap:44px; flex-wrap:wrap;}
 footer.site .f-links div{display:flex; flex-direction:column; gap:10px;}
 footer.site .f-links b{font-size:12.5px; color:var(--muted); margin-bottom:2px; font-weight:600;}
@@ -323,17 +331,24 @@ footer.site .f-bottom{margin-top:40px; padding-top:22px; border-top:1px solid va
 .page-header h1{font-size:40px; max-width:660px; position:relative; z-index:1;}
 .page-header p.lead{margin-top:18px; color:var(--muted); font-size:17px; max-width:560px; position:relative; z-index:1;}
 
-/* ================= FLOATING WHATSAPP ================= */
-.wa-float{
+/* ================= FLOATING BUTTON ================= */
+.email-float-solo{
   position:fixed; bottom:26px; right:26px; z-index:150;
   width:58px; height:58px; border-radius:50%;
-  background:var(--whatsapp); display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, var(--indigo), #7C6CFB);
+  display:flex; align-items:center; justify-content:center;
   box-shadow:0 12px 28px rgba(0,0,0,0.45);
+  color:#fff;
   animation:float-pulse 3s ease-in-out infinite;
 }
-.wa-float svg{width:28px; height:28px;}
+.email-float-solo svg{width:24px; height:24px;}
 @keyframes float-pulse{0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);}}
-@media (prefers-reduced-motion:reduce){.wa-float{animation:none;}}
+@media (prefers-reduced-motion:reduce){.email-float-solo{animation:none;}}
+
+/* ================= EMAIL BUTTON (header/CTA) ================= */
+.btn-email{border-color:var(--line-strong); color:var(--text); background:var(--glass);}
+.btn-email:hover{border-color:var(--indigo-soft); background:var(--glass-strong);}
+.btn-email svg{width:16px; height:16px;}
 
 /* ================= SCROLL REVEAL ================= */
 .reveal{opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease;}
@@ -345,21 +360,23 @@ footer.site .f-bottom{margin-top:40px; padding-top:22px; border-top:1px solid va
 /* ================= RESPONSIVE ================= */
 @media (max-width:920px){
   nav.primary{
-    display:none; position:absolute; top:78px; left:0; right:0;
+    display:none; position:absolute; top:100%; left:0; right:0;
     background:var(--bg); border-bottom:1px solid var(--line);
-    flex-direction:column; align-items:flex-start; gap:0; padding:8px 32px 18px;
+    flex-direction:column; align-items:flex-start; gap:0; padding:8px 24px 18px;
+    max-height:calc(100vh - 78px); overflow-y:auto;
   }
-  @media (max-width:920px){
-  .brand-mark span{
-    display:none;
-  }
-}
   nav.primary.open{display:flex;}
   nav.primary a{padding:12px 0; width:100%; border-radius:0; border-top:1px solid var(--line);}
   nav.primary a:first-child{border-top:none;}
-  .nav-toggle{display:flex; align-items:center; justify-content:center; width:40px; height:40px; background:none; border:1px solid var(--line); border-radius:8px; color:var(--text);}
+  .nav-toggle{display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:none; border:1px solid var(--line); border-radius:8px; color:var(--text); flex-shrink:0;}
   .header-actions .btn-primary{display:none;}
-  .header-actions{gap:8px;}
+  .header-actions{gap:6px; flex-shrink:0;}
+  .header-actions .btn-email span{display:none;}
+  .header-actions .btn-email{padding:10px; border-radius:50%;}
+  .header-actions .btn-email svg{width:18px; height:18px;}
+  header.site .wrap{padding:0 18px;}
+  .brand-mark img{height:36px;}
+  .brand-mark span{font-size:15px;}
 
   .hero{padding:88px 0 64px;}
   .hero .wrap{grid-template-columns:1fr; gap:44px;}
@@ -381,4 +398,27 @@ footer.site .f-bottom{margin-top:40px; padding-top:22px; border-top:1px solid va
   .testimonial-card{padding:32px 26px;}
   .testimonial-card p.quote{font-size:16.5px;}
   .carousel-controls{gap:14px;}
+}
+
+@media (max-width:460px){
+  .wrap{padding:0 18px;}
+  header.site .wrap{padding:0 14px;}
+  .brand-mark{gap:8px;}
+  .brand-mark img{height:30px;}
+  .brand-mark span{font-size:13.5px;}
+  .hero h1{font-size:30px;}
+  .hero p.lead{font-size:16px;}
+  .hero .meta-row{gap:22px;}
+  .hero .meta-row div b{font-size:19px;}
+  .section-head h2{font-size:26px;}
+  .cta-banner h2{font-size:22px;}
+  .cta-banner{padding:32px 22px;}
+  .cta-actions{width:100%;}
+  .cta-actions .btn{flex:1; justify-content:center;}
+  .testimonial-card{padding:26px 20px;}
+  .testimonial-card p.quote{font-size:15.5px;}
+  .stat-num{font-size:32px;}
+  .page-header h1{font-size:30px;}
+  .value-item{padding:20px 0;}
+  footer.site .f-links{gap:28px;}
 }
