@@ -2,443 +2,206 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AnisCodeLab — Web Development Agency</title>
-<meta name="description" content="AnuCodeLab designs and builds fast, modern websites for businesses worldwide — from landing pages to full e-commerce platforms.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AnisCodeLab | Web Developer</title>
+<meta name="description" content="M. Anis, founder of AnisCodeLab, designs and builds fast, modern websites for businesses worldwide.">
+<link rel="icon" href="images/logo.jpeg">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
-<a href="#main" class="skip-link">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a href="index.html" class="brand-mark">
-      <img src="images/logo.jpeg"AnuCodeLab logo">
-      <span>AnisCode<span class="blue">Lab</span></span>
-    </a>
-    <nav class="primary" aria-label="Primary">
-      <a href="index.html" class="active">Home</a>
-      <a href="services.html">Services</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="brand"><img src="images/logo.jpeg" alt="AnisCodeLab logo"><span>AnisCode<b>Lab</b></span></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
+      <a class="wa-menu" href="https://wa.me/923182821473?text=Hi%20AnisCodeLab%2C%20I%20want%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
     </nav>
-    <div class="header-actions">
-      <a class="btn btn-email" href="mailto:anucodelab@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-        <span>Email</span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-      <a class="btn btn-primary" href="contact.html">Start a project</a>
-    </div>
+    <a class="wa-icon" href="https://wa.me/923182821473?text=Hi%20AnisCodeLab%2C%20I%20want%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a class="btn btn-primary btn-sm" href="#contact">Start a project</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
-<main id="main">
+<main>
+  <section class="hero" id="home">
+    <div class="hero-media" aria-hidden="true">
+      <div class="spot"></div>
+      <video autoplay muted playsinline poster="images/hero-poster.jpg" src="video/hero.mp4.mp4"></video>
+    </div>
+    <div class="wrap hero-copy">
+      <p class="badge"><i></i>Taking on new projects</p>
+      <h1>Hi, I'm <span class="grad">M. Anis</span></h1>
+      <p class="typed"><span data-words='["Web Developer","Founder of AnisCodeLab","React & Next.js Developer","E-commerce Builder"]'></span><i class="caret"></i></p>
+      <p class="lead">My team and I design and build fast, reliable websites for businesses in every timezone, with clear milestones, async updates and code you actually own.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#work">View our work</a>
+        <a class="btn btn-ghost" href="#contact">Get a quote</a>
+        <a class="btn btn-wa" href="https://wa.me/923182821473?text=Hi%20AnisCodeLab%2C%20I%20want%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp us</a>
+      </div>
+      <dl class="stats">
+        <div><dt><span data-count="35">0</span>+</dt><dd>Live projects shipped</dd></div>
+        <div><dt>5.0</dt><dd>Average client rating</dd></div>
+        <div><dt>24–48h</dt><dd>First response time</dd></div>
+      </dl>
+    </div>
+  </section>
 
-  <section class="hero">
-    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="wrap">
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>AnisCodeLab</span><i>✦</i><span>Web Development</span><i>✦</i><span>AnisCodeLab</span><i>✦</i><span>Web Development</span><i>✦</i>
+    <span>AnisCodeLab</span><i>✦</i><span>Web Development</span><i>✦</i><span>AnisCodeLab</span><i>✦</i><span>Web Development</span><i>✦</i>
+  </div></div>
+
+  <section id="about" class="sec">
+    <div class="wrap about">
+      <figure class="portrait"><img src="images/anis.jpg" alt="M. Anis in a navy suit"><figcaption><b>35+</b> live sites</figcaption></figure>
       <div>
-        <h1>Websites built for clients who don't share a <em>timezone</em> with you.</h1>
-        <p class="lead">AnisCodeLab designs and develops fast, reliable websites for businesses across every timezone — async communication, clear milestones, code you actually own.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="contact.html">Get a quote</a>
-          <a class="btn btn-outline" href="portfolio.html">See recent work</a>
-        </div>
-        <div class="meta-row">
-          <div><b>24–48h</b><span>First response time</span></div>
-          <div><b>100%</b><span>Remote-first workflow</span></div>
-          <div><b>Fixed</b><span>Scope &amp; terms upfront</span></div>
-        </div>
-      </div>
-
-      <div class="terminal">
-        <div class="t-bar">
-          <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
-          <span class="t-label">build.log</span>
-        </div>
-        <div class="t-body" data-typewriter>
-          <div class="t-line">$ <span class="kw">init</span> project --client international</div>
-          <div class="t-line">→ stack: <span class="str">Next.js</span>, <span class="str">Node.js</span>, <span class="str">Stripe</span></div>
-          <div class="t-line">→ timezone: <span class="str">async</span></div>
-          <div class="t-line">→ scope: <span class="str">locked before build</span></div>
-          <div class="t-line">$ deploy --status</div>
-          <div class="t-line"><span class="ok">✓ shipped</span> <span class="t-cursor"></span></div>
+        <p class="kicker">About us</p>
+        <h2>A dedicated web team behind every launch</h2>
+        <p>AnisCodeLab is a web development team founded by M. Anis. Designers and developers work together on every project, and you get one point of contact who keeps you updated from brief to launch.</p>
+        <p>We work with local and international clients, from small service businesses to online stores. Updates are written down, staging links go live early, and nothing depends on a meeting overlapping your working hours.</p>
+        <div class="facts">
+          <div><b>Async-first</b><span>Built around time zones</span></div>
+          <div><b>Fixed scope</b><span>Agreed before work starts</span></div>
+          <div><b>Full handover</b><span>Source code and access, always</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="tight border-y">
-    <div class="wrap marquee">
-      <div class="marquee-track">
-        <span class="chip">React &amp; Next.js</span>
-        <span class="chip">Shopify &amp; WooCommerce</span>
-        <span class="chip">Webflow</span>
-        <span class="chip">Node.js APIs</span>
-        <span class="chip">Payment integrations</span>
-        <span class="chip">SEO fundamentals</span>
-        <span class="chip">React &amp; Next.js</span>
-        <span class="chip">Shopify &amp; WooCommerce</span>
-        <span class="chip">Webflow</span>
-        <span class="chip">Node.js APIs</span>
-        <span class="chip">Payment integrations</span>
-        <span class="chip">SEO fundamentals</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-alt border-y">
-    <div class="wrap stats-grid">
-      <div class="stat-card">
-        <div class="stat-num"><span data-count="35" data-suffix="+">0</span></div>
-        <div class="stat-lbl">Live projects shipped</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num"><span data-count="5" data-suffix=".0">0</span></div>
-        <div class="stat-lbl">Average client rating</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">24–48h</div>
-        <div class="stat-lbl">First response time</div>
-      </div>
-    </div>
-  </section>
-
-  <section>
+  <section id="skills" class="sec alt">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Recent work</p>
-        <h2>Projects shipped for real clients</h2>
-        <p class="desc">A look at sites built end-to-end — live, not mockups.</p>
-      </div>
-
-      <div class="carousel" data-carousel>
-        <div class="carousel-viewport">
-          <div class="carousel-track">
-
-            <div class="carousel-slide">
-              <div class="work-slide">
-                <div class="terminal">
-                  <div class="t-bar">
-                    <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
-                    <span class="t-label">cooling-doctor.vercel.app</span>
-                  </div>
-                  <div class="t-body">
-                    <div class="t-line">→ service: <span class="str">AC &amp; appliance repair</span></div>
-                    <div class="t-line">→ booking: <span class="str">WhatsApp + form</span></div>
-                    <div class="t-line">→ pages: <span class="ok">6</span></div>
-                  </div>
-                </div>
-                <div class="project-info">
-                  <p class="tagline">Local services</p>
-                  <h3>Cooling Doctor</h3>
-                  <p>Booking-focused site for an appliance repair business, built around fast service requests and clear structure.</p>
-                  <a class="btn btn-outline btn-sm" style="margin-top:14px;" href="https://cooling-doctor.vercel.app/" target="_blank" rel="noopener">View live site</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="work-slide">
-                <div class="terminal">
-                  <div class="t-bar">
-                    <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
-                    <span class="t-label">nazeer-engineering-services.vercel.app</span>
-                  </div>
-                  <div class="t-body">
-                    <div class="t-line">→ industry: <span class="str">engineering services</span></div>
-                    <div class="t-line">→ focus: <span class="str">credibility + inquiries</span></div>
-                    <div class="t-line">→ pages: <span class="ok">multi</span></div>
-                  </div>
-                </div>
-                <div class="project-info">
-                  <p class="tagline">Business website</p>
-                  <h3>Nazeer Engineering Services</h3>
-                  <p>Multi-page site for an engineering services business, structured around clear service listings and easy inquiry.</p>
-                  <a class="btn btn-outline btn-sm" style="margin-top:14px;" href="https://nazeer-engineering-services.vercel.app/" target="_blank" rel="noopener">View live site</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="work-slide">
-                <div class="terminal">
-                  <div class="t-bar">
-                    <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
-                    <span class="t-label">buy-anythingx.vercel.app</span>
-                  </div>
-                  <div class="t-body">
-                    <div class="t-line">→ store: <span class="str">general e-commerce</span></div>
-                    <div class="t-line">→ checkout: <span class="str">multi-currency</span></div>
-                    <div class="t-line">→ catalog: <span class="ok">growing</span></div>
-                  </div>
-                </div>
-                <div class="project-info">
-                  <p class="tagline">E-commerce</p>
-                  <h3>Buy AnythingX</h3>
-                  <p>Online storefront built for a general e-commerce brand, with catalog structure designed to scale.</p>
-                  <a class="btn btn-outline btn-sm" style="margin-top:14px;" href="https://buy-anythingx.vercel.app/" target="_blank" rel="noopener">View live site</a>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow" data-prev aria-label="Previous project">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <div class="carousel-dots"></div>
-          <button class="carousel-arrow" data-next aria-label="Next project">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
+      <p class="kicker">Skills</p>
+      <h2>Tools we use to build your site</h2>
+      <div class="skills">
+        <div class="skill"><b>HTML, CSS &amp; JavaScript</b><p>Clean, fast, mobile-first front ends</p><i style="--v:95%"></i></div>
+        <div class="skill"><b>React &amp; Next.js</b><p>Component-based sites and apps</p><i style="--v:85%"></i></div>
+        <div class="skill"><b>Node.js APIs</b><p>Backends, forms and integrations</p><i style="--v:80%"></i></div>
+        <div class="skill"><b>Shopify &amp; WooCommerce</b><p>Stores that take real orders</p><i style="--v:82%"></i></div>
+        <div class="skill"><b>Payments</b><p>Stripe, PayPal and regional gateways</p><i style="--v:78%"></i></div>
+        <div class="skill"><b>SEO fundamentals</b><p>On-page setup that gets you found</p><i style="--v:85%"></i></div>
       </div>
     </div>
   </section>
 
-  <section class="bg-alt border-y">
+  <section id="work" class="sec">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">What we build</p>
-        <h2>Three ways to work with us</h2>
-        <p class="desc">Every engagement starts with a clearly scoped proposal — no open-ended hourly billing.</p>
+      <p class="kicker">Recent work</p>
+      <h2>Projects shipped for real clients</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="on" data-f="all">All</button><button data-f="local">Local services</button><button data-f="business">Business</button><button data-f="shop">E-commerce</button>
       </div>
-
-      <div class="feature-row">
-        <div>
-          <span class="fr-tag">Business websites</span>
-          <h3>A site that explains what you do in one scroll</h3>
-          <p>Marketing sites, service pages and landing pages built to convert visitors into inquiries, with copy and structure reviewed before a line of code is written.</p>
-          <ul>
-            <li>5–8 page structure, custom design</li>
-            <li>Mobile-first, fast-loading build</li>
-            <li>Contact forms wired to your inbox</li>
-          </ul>
-        </div>
-        <div class="fr-visual">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#8A97FF" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="M7 12h6"/><path d="M7 15h10"/></svg>
-        </div>
-      </div>
-
-      <div class="feature-row reverse">
-        <div>
-          <span class="fr-tag">E-commerce</span>
-          <h3>Stores that handle real orders, real payments</h3>
-          <p>Shopify or custom-built storefronts with international payment gateways, inventory sync, and checkout flows tested across currencies.</p>
-          <ul>
-            <li>Stripe, PayPal &amp; regional gateways</li>
-            <li>Product catalog &amp; inventory setup</li>
-            <li>Order &amp; shipping configuration</li>
-          </ul>
-        </div>
-        <div class="fr-visual">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#2FEAC0" stroke-width="1.4"><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 7H6"/></svg>
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div>
-          <span class="fr-tag">Web applications</span>
-          <h3>Custom tools when off-the-shelf won't fit</h3>
-          <p>Dashboards, booking systems, client portals and internal tools built on Node.js and modern frontend frameworks.</p>
-          <ul>
-            <li>Custom backend &amp; database design</li>
-            <li>User accounts &amp; role-based access</li>
-            <li>Documented, maintainable codebase</li>
-          </ul>
-        </div>
-        <div class="fr-visual">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#8A97FF" stroke-width="1.4"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
+      <div class="projects">
+        <article class="proj" data-c="local">
+          <div class="term"><div class="bar"><i></i><i></i><i></i><span>cooling-doctor.vercel.app</span></div>
+            <code>→ service: <em>AC &amp; appliance repair</em><br>→ booking: <em>WhatsApp + form</em><br>→ pages: <u>6</u></code></div>
+          <h3>Cooling Doctor</h3><p>Booking-focused site for an appliance repair business, built around fast service requests and clear structure.</p>
+          <a href="https://cooling-doctor.vercel.app/" target="_blank" rel="noopener">View live site</a>
+        </article>
+        <article class="proj" data-c="business">
+          <div class="term"><div class="bar"><i></i><i></i><i></i><span>nazeer-engineering-services.vercel.app</span></div>
+            <code>→ industry: <em>engineering services</em><br>→ focus: <em>credibility + inquiries</em><br>→ pages: <u>multi</u></code></div>
+          <h3>Nazeer Engineering Services</h3><p>Multi-page site for an engineering services business, structured around clear service listings and easy inquiry.</p>
+          <a href="https://nazeer-engineering-services.vercel.app/" target="_blank" rel="noopener">View live site</a>
+        </article>
+        <article class="proj" data-c="shop">
+          <div class="term"><div class="bar"><i></i><i></i><i></i><span>buy-anythingx.vercel.app</span></div>
+            <code>→ store: <em>general e-commerce</em><br>→ checkout: <em>multi-currency</em><br>→ catalog: <u>growing</u></code></div>
+          <h3>Buy AnythingX</h3><p>Online storefront for a general e-commerce brand, with a catalog structure designed to scale.</p>
+          <a href="https://buy-anythingx.vercel.app/" target="_blank" rel="noopener">View live site</a>
+        </article>
+        <article class="proj" data-c="shop">
+          <div class="term"><div class="bar"><i></i><i></i><i></i><span>aniskidukan.vercel.app</span></div>
+            <code>→ store: <em>phones &amp; accessories</em><br>→ orders: <em>cart + WhatsApp</em><br>→ categories: <u>10+</u></code></div>
+          <h3>Anis Ki Dukan</h3><p>Mobile phone and accessories store with a product cart, combo offers and orders sent straight to WhatsApp.</p>
+          <a href="https://aniskidukan.vercel.app/" target="_blank" rel="noopener">View live site</a>
+        </article>
+        <article class="proj" data-c="local">
+          <div class="term"><div class="bar"><i></i><i></i><i></i><span>hc-plumbing-ltd.vercel.app</span></div>
+            <code>→ service: <em>plumbing &amp; bathrooms</em><br>→ market: <em>United Kingdom</em><br>→ leads: <u>call + quote form</u></code></div>
+          <h3>HC Plumbing Ltd</h3><p>Site for a UK plumbing and bathroom specialist, built around services, project gallery, reviews and quote requests.</p>
+          <a href="https://hc-plumbing-ltd.vercel.app/" target="_blank" rel="noopener">View live site</a>
+        </article>
+        <article class="proj" data-c="local">
+          <div class="term"><div class="bar"><i></i><i></i><i></i><span>plumbing-and-heating-co.vercel.app</span></div>
+            <code>→ service: <em>boilers &amp; plumbing</em><br>→ market: <em>Ossett, UK</em><br>→ leads: <u>call + quote form</u></code></div>
+          <h3>Plumbing &amp; Heating Co</h3><p>Local plumbing and heating site with Google reviews, FAQs, map and a quick quote form for emergency call-outs.</p>
+          <a href="https://plumbing-and-heating-co.vercel.app/" target="_blank" rel="noopener">View live site</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="services" class="sec alt">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">How it works</p>
-        <h2>Four steps, start to launch</h2>
-      </div>
-      <div class="timeline">
-        <div class="t-step">
-          <div class="t-node"></div>
-          <h4>Discovery call</h4>
-          <p>We scope goals, pages and requirements over a call or async brief — no charge, no obligation.</p>
-        </div>
-        <div class="t-step">
-          <div class="t-node"></div>
-          <h4>Design</h4>
-          <p>You review layout and visual direction before development starts, so there are no late surprises.</p>
-        </div>
-        <div class="t-step">
-          <div class="t-node"></div>
-          <h4>Build</h4>
-          <p>Development happens in weekly check-ins with a staging link you can follow along on.</p>
-        </div>
-        <div class="t-step">
-          <div class="t-node"></div>
-          <h4>Launch &amp; handover</h4>
-          <p>We deploy, test across devices, and hand over full access plus a short walkthrough.</p>
-        </div>
+      <p class="kicker">Services</p>
+      <h2>Three ways to work with us</h2>
+      <div class="services">
+        <div class="svc"><h3>Business websites</h3><p>Marketing and service sites that turn visitors into inquiries.</p><ul><li>5–8 pages, custom design</li><li>Mobile-first, fast-loading</li><li>Contact forms to your inbox</li></ul><small>Typically 2–4 weeks</small></div>
+        <div class="svc"><h3>E-commerce</h3><p>Shopify or custom stores that handle real orders and payments.</p><ul><li>Stripe, PayPal &amp; regional gateways</li><li>Catalog &amp; inventory setup</li><li>Shipping, tax &amp; currency</li></ul><small>Typically 3–6 weeks</small></div>
+        <div class="svc"><h3>Web applications</h3><p>Dashboards, booking systems and portals when off-the-shelf won't fit.</p><ul><li>Custom backend &amp; database</li><li>Accounts &amp; role-based access</li><li>Documented codebase</li></ul><small>Quoted after discovery</small></div>
       </div>
     </div>
   </section>
 
-  <section class="bg-alt border-y">
+  <section id="process" class="sec">
     <div class="wrap">
-      <div class="section-head center">
-        <p class="kicker">Client feedback</p>
-        <h2>What clients say after launch</h2>
-      </div>
-
-      <div class="carousel" data-carousel>
-        <div class="carousel-viewport">
-          <div class="carousel-track">
-
-            <div class="carousel-slide">
-              <div class="testimonial-card">
-                <div class="quote-mark">"</div>
-                <div class="stars">★★★★★</div>
-                <p class="quote">Anis kept us updated every step of the way. We had a staging link within days and the final site loaded faster than anything our old developer built.</p>
-                <div class="who">
-                  <div class="avatar">SM</div>
-                  <div><b>Sarah M.</b><span>Boutique retail store owner</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="testimonial-card">
-                <div class="quote-mark">"</div>
-                <div class="stars">★★★★★</div>
-                <p class="quote">We needed a booking site that actually converts, not just looks nice. Inquiries went up within the first week of launch and the WhatsApp integration made follow-up effortless.</p>
-                <div class="who">
-                  <div class="avatar">DK</div>
-                  <div><b>David K.</b><span>Logistics startup founder</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="testimonial-card">
-                <div class="quote-mark">"</div>
-                <div class="stars">★★★★★</div>
-                <p class="quote">Communication across time zones was never an issue — every update was written down clearly, and the weekly staging link meant no surprises at handover.</p>
-                <div class="who">
-                  <div class="avatar">AR</div>
-                  <div><b>Aisha R.</b><span>Home services business owner</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="testimonial-card">
-                <div class="quote-mark">"</div>
-                <div class="stars">★★★★★</div>
-                <p class="quote">Our store's checkout used to lose customers halfway through. AnuCodeLab rebuilt it cleanly and orders have processed without a single hitch since.</p>
-                <div class="who">
-                  <div class="avatar">PN</div>
-                  <div><b>Priya N.</b><span>E-commerce brand owner</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="testimonial-card">
-                <div class="quote-mark">"</div>
-                <div class="stars">★★★★★</div>
-                <p class="quote">What stood out was the handover. We got full source access, clean documentation, and a walkthrough — nothing felt locked away or dependent on one person.</p>
-                <div class="who">
-                  <div class="avatar">MT</div>
-                  <div><b>Marcus T.</b><span>Consulting firm partner</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="testimonial-card">
-                <div class="quote-mark">"</div>
-                <div class="stars">★★★★★</div>
-                <p class="quote">Our old site looked outdated next to competitors. The new one changed how prospects see us before they even pick up the phone.</p>
-                <div class="who">
-                  <div class="avatar">JO</div>
-                  <div><b>James O.</b><span>Engineering services director</span></div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow" data-prev aria-label="Previous testimonial">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <div class="carousel-dots"></div>
-          <button class="carousel-arrow" data-next aria-label="Next testimonial">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
+      <p class="kicker">How it works</p>
+      <h2>Four steps, start to launch</h2>
+      <ol class="timeline">
+        <li><h3>Discovery call</h3><p>We scope goals, pages and requirements over a call or async brief. No charge, no obligation.</p></li>
+        <li><h3>Design</h3><p>You review layout and visual direction before development starts, so there are no late surprises.</p></li>
+        <li><h3>Build</h3><p>Weekly check-ins with a staging link you can follow along on.</p></li>
+        <li><h3>Launch &amp; handover</h3><p>We deploy, test across devices, and hand over full access plus a short walkthrough.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section>
+  <section class="sec alt">
     <div class="wrap">
-      <div class="cta-banner">
-        <div>
-          <h2>Tell us about your project — replies within a day.</h2>
-          <p>Clear timelines, and a single point of contact throughout.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="contact.html">Get a quote</a>
-          <a class="btn btn-email" href="mailto:anucodelab@gmail.com">Email us</a>
-        </div>
+      <p class="kicker">Client feedback</p>
+      <h2>What clients say after launch</h2>
+      <div class="quotes">
+        <blockquote><p>The AnisCodeLab team kept us updated every step of the way. We had a staging link within days and the final site loaded faster than anything our old developer built.</p><cite><b>Sarah M.</b> Boutique retail store owner</cite></blockquote>
+        <blockquote><p>We needed a booking site that actually converts. Inquiries went up within the first week and the WhatsApp integration made follow-up effortless.</p><cite><b>David K.</b> Logistics startup founder</cite></blockquote>
+        <blockquote><p>What stood out was the handover. Full source access, clean documentation and a walkthrough. Nothing felt locked away.</p><cite><b>Marcus T.</b> Consulting firm partner</cite></blockquote>
       </div>
     </div>
   </section>
 
+  <section id="contact" class="sec">
+    <div class="wrap contact">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2>Tell us about your project</h2>
+        <p>Fill in the form, message us on WhatsApp or email us directly. Expect a reply within 24–48 hours, any time zone.</p>
+        <p class="line"><b>WhatsApp</b><a href="https://wa.me/923182821473?text=Hi%20AnisCodeLab%2C%20I%20want%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp wa-green"></i> +92 318 2821473</a></p>
+        <p class="line"><b>Email</b><a href="mailto:anucodelab@gmail.com">anucodelab@gmail.com</a></p>
+        <p class="line"><b>Social</b><a href="https://www.instagram.com/anucodelab" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/profile.php?id=61593656804187" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+      <form class="form" id="form">
+        <label>Full name<input name="name" required></label>
+        <label>Email address<input name="email" type="email" required></label>
+        <label>Project type<select name="type"><option>Business website</option><option>E-commerce store</option><option>Web application</option><option>Not sure yet</option></select></label>
+        <label>Project details<textarea name="msg" rows="4" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Send via email</button>
+        <button class="btn btn-wa" type="button" id="wa-send"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+        <p class="note" id="note" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <a href="index.html" class="f-brand">
-      <img src="images/logo.jpeg" alt="AnuCodeLab logo">
-      <span>AnisCode<span class="blue">Lab</span></span>
-    </a>
-    <div class="f-links">
-      <div>
-        <b>Site</b>
-        <a href="services.html">Services</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </div>
-      <div>
-        <b>Get in touch</b>
-        <a href="mailto:anucodelab@gmail.com">Email</a>
-      </div>
-      <div>
-        <b>Follow</b>
-        <a href="https://www.instagram.com/anucodelab" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.facebook.com/profile.php?id=61593656804187" target="_blank" rel="noopener">Facebook</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap f-bottom">
-    <span>© 2026 AnisCodeLab. All rights reserved.</span>
-    <span>Web Development Agency</span>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="#home" class="brand"><img src="images/logo.jpeg" alt="AnisCodeLab logo"><span>AnisCode<b>Lab</b></span></a>
+    <a class="foot-wa" href="https://wa.me/923182821473" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp wa-green"></i> +92 318 2821473</a>
+    <p>© 2026 AnisCodeLab. Built by M. Anis.</p>
   </div>
 </footer>
 
-<a class="email-float-solo" href="mailto:anucodelab@gmail.com" aria-label="Email us">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-</a>
+<a class="wa-float" href="https://wa.me/923182821473?text=Hi%20AnisCodeLab%2C%20I%20want%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
 <script src="js/app.js"></script>
 </body>

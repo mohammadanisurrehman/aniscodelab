@@ -1,168 +1,75 @@
-document.addEventListener('DOMContentLoaded', function () {
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Mobile menu
+const menu = document.querySelector('.menu'), links = document.querySelector('.links');
+menu.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  menu.setAttribute('aria-expanded', open);
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
-  /* ---- Mobile nav ---- */
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('nav.primary');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var isOpen = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-    nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
+// Typing effect
+const typed = document.querySelector('[data-words]');
+const words = JSON.parse(typed.dataset.words);
+let w = 0, c = 0, del = false;
+(function type() {
+  const word = words[w];
+  typed.textContent = word.slice(0, c);
+  if (!del && c < word.length) c++;
+  else if (del && c > 0) c--;
+  else { del = !del; if (!del) w = (w + 1) % words.length; return setTimeout(type, del ? 1600 : 300); }
+  setTimeout(type, del ? 40 : 85);
+})();
 
-  /* ---- Hero terminal typewriter (once, on load) ---- */
-  var terminalBody = document.querySelector('[data-typewriter]');
-  if (terminalBody) {
-    var lines = Array.prototype.slice.call(terminalBody.querySelectorAll('.t-line'));
-    if (reduceMotion) {
-      lines.forEach(function (l) { l.style.opacity = 1; });
-    } else {
-      lines.forEach(function (l) { l.style.opacity = 0; });
-      var i = 0;
-      function revealLine() {
-        if (i >= lines.length) return;
-        lines[i].style.transition = 'opacity .25s ease';
-        lines[i].style.opacity = 1;
-        i++;
-        setTimeout(revealLine, 220);
-      }
-      setTimeout(revealLine, 300);
-    }
-  }
+// Count up
+document.querySelectorAll('[data-count]').forEach(el => {
+  const end = +el.dataset.count, start = performance.now();
+  (function tick(t) {
+    const p = Math.min(1, (t - start) / 1600);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  })(start);
+});
 
-  /* ---- Carousels ---- */
-  document.querySelectorAll('[data-carousel]').forEach(function (root) {
-    var track = root.querySelector('.carousel-track');
-    var slides = Array.prototype.slice.call(root.querySelectorAll('.carousel-slide'));
-    var prevBtn = root.querySelector('[data-prev]');
-    var nextBtn = root.querySelector('[data-next]');
-    var dotsWrap = root.querySelector('.carousel-dots');
-    if (!track || slides.length === 0) return;
+// Hero video: hold the last frame (poster) after it ends
+const vid = document.querySelector('.hero video');
+vid.addEventListener('ended', () => vid.pause());
 
-    var index = 0;
-    var timer = null;
-    var autoplayMs = 5500;
+// Project filters
+document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('on', b === btn));
+  document.querySelectorAll('.proj').forEach(p =>
+    p.classList.toggle('hide', btn.dataset.f !== 'all' && p.dataset.c !== btn.dataset.f));
+}));
 
-    slides.forEach(function (_, i) {
-      var dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-      dot.addEventListener('click', function () { goTo(i); resetAutoplay(); });
-      if (dotsWrap) dotsWrap.appendChild(dot);
-    });
+// Reveal on scroll + active nav link
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.sec .wrap').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 
-    function update() {
-      track.style.transform = 'translateX(-' + (index * 100) + '%)';
-      if (dotsWrap) {
-        Array.prototype.forEach.call(dotsWrap.children, function (d, i) {
-          d.classList.toggle('active', i === index);
-        });
-      }
-    }
-    function goTo(i) { index = (i + slides.length) % slides.length; update(); }
-    function next() { goTo(index + 1); }
-    function prev() { goTo(index - 1); }
+const navIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.querySelectorAll('a').forEach(a =>
+    a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section[id]').forEach(s => navIO.observe(s));
 
-    if (nextBtn) nextBtn.addEventListener('click', function () { next(); resetAutoplay(); });
-    if (prevBtn) prevBtn.addEventListener('click', function () { prev(); resetAutoplay(); });
+// Contact form: build the message from the fields
+const form = document.getElementById('form');
+const message = () => {
+  const f = new FormData(form);
+  return `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nProject type: ${f.get('type')}\n\n${f.get('msg')}`;
+};
 
-    function startAutoplay() { if (!reduceMotion && slides.length > 1) timer = setInterval(next, autoplayMs); }
-    function stopAutoplay() { if (timer) { clearInterval(timer); timer = null; } }
-    function resetAutoplay() { stopAutoplay(); startAutoplay(); }
+// Send via email
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const type = new FormData(form).get('type');
+  location.href = `mailto:anucodelab@gmail.com?subject=${encodeURIComponent('Project inquiry: ' + type)}&body=${encodeURIComponent(message())}`;
+  document.getElementById('note').textContent = 'Opening your email app…';
+});
 
-    root.addEventListener('mouseenter', stopAutoplay);
-    root.addEventListener('mouseleave', startAutoplay);
-    root.addEventListener('focusin', stopAutoplay);
-    root.addEventListener('focusout', startAutoplay);
-
-    update();
-    startAutoplay();
-  });
-
-  /* ---- Scroll reveal ---- */
-  var revealSelectors = '.feature-row, .t-step, .service-block, .value-item, .project-card, .cta-banner, .stat-card, .mini-stat, .contact-grid > *';
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSelectors));
-  revealEls.forEach(function (el, i) {
-    el.classList.add('reveal');
-    el.style.transitionDelay = ((i % 4) * 0.08) + 's';
-  });
-
-  if ('IntersectionObserver' in window && revealEls.length) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('in-view'); });
-  }
-
-  /* ---- Counters ---- */
-  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-  function animateCount(el) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    var suffix = el.getAttribute('data-suffix') || '';
-    var isDecimal = target % 1 !== 0;
-    if (reduceMotion) { el.textContent = target + suffix; return; }
-    var duration = 1100;
-    var start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var progress = Math.min((ts - start) / duration, 1);
-      var value = target * progress;
-      el.textContent = (isDecimal ? value.toFixed(1) : Math.floor(value)) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-      else el.textContent = target + suffix;
-    }
-    requestAnimationFrame(step);
-  }
-  if ('IntersectionObserver' in window && counters.length) {
-    var countObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          countObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { countObserver.observe(el); });
-  } else {
-    counters.forEach(function (el) { el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || ''); });
-  }
-
-  /* ---- Contact form -> Email ---- */
-  var contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = contactForm.querySelector('#name').value.trim();
-      var email = contactForm.querySelector('#email').value.trim();
-      var type = contactForm.querySelector('#type').value;
-      var stage = contactForm.querySelector('#budget').value;
-      var message = contactForm.querySelector('#message').value.trim();
-
-      var subject = 'New project inquiry from ' + name;
-      var body = 'Name: ' + name + '\n' +
-        'Email: ' + email + '\n' +
-        'Project type: ' + type + '\n' +
-        'Project stage: ' + stage + '\n\n' +
-        'Details:\n' + message;
-
-      var note = document.getElementById('form-note');
-      if (note) note.style.display = 'block';
-
-      window.location.href = 'mailto:anucodelab@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
-  }
+// Send via WhatsApp
+document.getElementById('wa-send').addEventListener('click', () => {
+  if (!form.reportValidity()) return;
+  window.open(`https://wa.me/923182821473?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
+  document.getElementById('note').textContent = 'Opening WhatsApp…';
 });
